@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information Portal</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin: 0;
+        }
+
+        /* 4. Class Selector */
+        .course-card {
+            background-color: #ffffff;
+            border: 1px solid #d5dce5;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, h2 {
+            color: #17365d;
+        }
+
+        /* 6. Descendant Selector */
+        .course-card p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* 7. Child Selector */
+        .student-details > p {
+            background-color: #eaf2f8;
+            padding: 8px;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: #007b83;
+            font-weight: bold;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            letter-spacing: 0.3px;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 1px solid #8093a8;
+            padding: 10px;
+            width: 100%;
+        }
+
+        input[type="email"],
+        input[type="tel"] {
+            border: 1px solid #8093a8;
+            padding: 10px;
+            width: 100%;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        /* Hover */
+        button:hover {
+            background-color: #17365d;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Focus */
+        input:focus,
+        select:focus {
+            outline: 2px solid #2384c6;
+            background-color: #f0f8ff;
+        }
+
+        /* First Child */
+        .course-list li:first-child {
+            color: #16804a;
+            font-weight: bold;
+        }
+
+        /* Last Child */
+        .course-list li:last-child {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* Nth Child */
+        .course-list li:nth-child(2) {
+            background-color: #eaf2f8;
+        }
+
+        /* 12. Pseudo-elements */
+
+        /* First Letter */
+        .description::first-letter {
+            font-size: 28px;
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        /* First Line */
+        .description::first-line {
+            font-weight: bold;
+        }
+
+        /* Before */
+        .course-card h3::before {
+            content: "★ ";
+            color: #e5a000;
+        }
+
+        /* After */
+        .course-card h3::after {
+            content: " | Available";
+            color: #16804a;
+            font-size: 12px;
+        }
+
+        /* Additional Styling */
+
+        header p {
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #244b73;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+            text-decoration: underline;
+        }
+
+        main {
+            width: 85%;
+            margin: auto;
+        }
+
+        .course-container {
+            background-color: #f3f6fa;
+            padding: 15px;
+        }
+
+        .course-card a {
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .course-card a:hover {
+            text-decoration: underline;
+        }
+
+        .student-details {
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #d5dce5;
+        }
+
+        .registration-form {
+            background-color: white;
+            border: 1px solid #d5dce5;
+            padding: 25px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: #1769aa;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 5px;
+        }
+
+        footer {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1 id="main-heading">
+            Gudlavalleru College of Engineering
+        </h1>
+
+        <p>
+            Course Information and Student Registration Portal
+        </p>
+
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="#courses">Courses</a>
+
+        <a href="#syllabus">Syllabus</a>
+
+        <a href="#student">Student Details</a>
+
+        <a href="#registration">Registration</a>
+
+    </nav>
+
+    <main>
+
+        <!-- COURSE SECTION -->
+
+        <section id="courses">
+
+            <h2>Our Professional Courses</h2>
+
+            <p>
+                Explore our industry-oriented courses designed
+                to develop technical and professional skills.
+            </p>
+
+            <div class="course-container">
+
+                <!-- COURSE 1 -->
+
+                <div class="course-card">
+
+                    <h3>Full Stack Web Development</h3>
+
+                    <p class="description">
+                        Learn frontend and backend development
+                        using HTML, CSS, JavaScript and modern
+                        web development technologies.
+                    </p>
+
+                    <p><b>Duration:</b> 6 Months</p>
+
+                    <p><b>Level:</b> Beginner to Advanced</p>
+
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">
+                        Explore Course
+                    </a>
+
+                </div>
+
+                <!-- COURSE 2 -->
+
+                <div class="course-card">
+
+                    <h3>Java Programming</h3>
+
+                    <p class="description">
+                        Learn object-oriented programming,
+                        collections, exception handling and
+                        Java application development.
+                    </p>
+
+                    <p><b>Duration:</b> 4 Months</p>
+
+                    <p><b>Level:</b> Beginner to Advanced</p>
+
+                    <a href="https://dev.java/learn/">
+                        Explore Course
+                    </a>
+
+                </div>
+
+                <!-- COURSE 3 -->
+
+                <div class="course-card">
+
+                    <h3>Python Programming</h3>
+
+                    <p class="description">
+                        Understand Python fundamentals,
+                        data structures, libraries and
+                        practical programming applications.
+                    </p>
+
+                    <p><b>Duration:</b> 3 Months</p>
+
+                    <p><b>Level:</b> Beginner to Intermediate</p>
+
+                    <a href="https://docs.python.org/3/tutorial/">
+                        Explore Course
+                    </a>
+
+                </div>
+
+                <!-- COURSE 4 -->
+
+                <div class="course-card">
+
+                    <h3>Data Science</h3>
+
+                    <p class="description">
+                        Learn data analysis, statistics,
+                        machine learning and data visualization
+                        using Python.
+                    </p>
+
+                    <p><b>Duration:</b> 6 Months</p>
+
+                    <p><b>Level:</b> Intermediate</p>
+
+                    <a href="https://www.ibm.com/think/topics/data-science">
+                        Explore Course
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <hr>
+
+        <!-- SYLLABUS SECTION -->
+
+        <section id="syllabus">
+
+            <h2>Course Syllabus</h2>
+
+            <p>
+                Important topics covered in our technical
+                training programs.
+            </p>
+
+            <ul class="course-list">
+
+                <li>HTML Elements and Forms</li>
+
+                <li>CSS Selectors and Properties</li>
+
+                <li>JavaScript Programming</li>
+
+                <li>Java Object-Oriented Programming</li>
+
+                <li>Database Management Systems</li>
+
+                <li>Real-World Project Development</li>
+
+            </ul>
+
+        </section>
+
+        <hr>
+
+        <!-- STUDENT DETAILS -->
+
+        <section id="student">
+
+            <h2>Student Information</h2>
+
+            <p>
+                Registered student academic information.
+            </p>
+
+            <div class="student-details">
+
+                <p><b>Student Name:</b> Phaneendra Annavarapu</p>
+
+                <p><b>Branch:</b> AI & Data Science</p>
+
+                <p><b>College:</b> Gudlavalleru College of Engineering</p>
+
+                <p><b>Academic Year:</b> 2023 - 2027</p>
+
+                <p><b>Learning Interest:</b> Full Stack Development</p>
+
+            </div>
+
+        </section>
+
+        <hr>
+
+        <!-- REGISTRATION FORM -->
+
+        <section id="registration">
+
+            <h2>Course Registration</h2>
+
+            <p>
+                Fill in your details to register for a course.
+            </p>
+
+            <div class="registration-form">
+
+                <form action="#" method="post">
+
+                    <label for="studentName">
+                        Student Name:
+                    </label>
+
+                    <br>
+
+                    <input type="text"
+                           id="studentName"
+                           name="studentName"
+                           placeholder="Enter your full name"
+                           required>
+
+                    <br>
+
+                    <label for="email">
+                        Email Address:
+                    </label>
+
+                    <br>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+
+                    <br>
+
+                    <label for="phone">
+                        Phone Number:
+                    </label>
+
+                    <br>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number"
+                           required>
+
+                    <br>
+
+                    <label for="course">
+                        Select Course:
+                    </label>
+
+                    <br>
+
+                    <select id="course" name="course" required>
+
+                        <option value="">-- Select Course --</option>
+
+                        <option value="Full Stack">
+                            Full Stack Development
+                        </option>
+
+                        <option value="Java">
+                            Java Programming
+                        </option>
+
+                        <option value="Python">
+                            Python Programming
+                        </option>
+
+                        <option value="Data Science">
+                            Data Science
+                        </option>
+
+                    </select>
+
+                    <br>
+
+                    <button type="submit">
+                        Register Now
+                    </button>
+
+                    <button type="reset">
+                        Reset Form
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>Gudlavalleru College of Engineering</h3>
+
+        <p>
+            Learn Today | Build Tomorrow
+        </p>
+
+        <p>
+            CSS Selectors Practical Assignment - Task 2
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
