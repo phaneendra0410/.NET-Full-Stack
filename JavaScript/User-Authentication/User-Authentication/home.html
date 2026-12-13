@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Student Portal dashboard.">
+    <title>Dashboard | Student Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+    <header class="topbar">
+        <a class="brand dark-brand" href="home.html"><span class="brand-mark">SP</span> Student Portal</a>
+        <button id="logoutButton" class="btn btn-outline" type="button">Sign out <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome-banner">
+            <div>
+                <span class="eyebrow">STUDENT DASHBOARD</span>
+                <h1 id="welcomeMessage">Welcome!</h1>
+                <p>Your account is active. Here are your registered details.</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true">✦</div>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="profile-card">
+                <div class="section-heading">
+                    <div class="avatar" id="userInitials">ST</div>
+                    <div>
+                        <span class="eyebrow accent">PROFILE OVERVIEW</span>
+                        <h2>Personal information</h2>
+                    </div>
+                </div>
+                <div id="userDetails" class="details-list">
+                    <!-- User details are inserted by home.js -->
+                </div>
+            </article>
+
+            <aside class="tip-card">
+                <span class="tip-icon">✧</span>
+                <h2>Keep moving forward</h2>
+                <p>Consistency is the key to learning. Sign in whenever you want to continue exploring this demo application.</p>
+                <div class="tip-divider"></div>
+                <span class="tip-label">PROJECT CONCEPTS</span>
+                <p class="concept-tags">DOM · Events · Local Storage · Session Storage</p>
+            </aside>
+        </section>
+
+        <footer class="dashboard-footer">Student Portal <span>•</span> JavaScript practical project</footer>
+    </main>
+    <script src="js/home.js"></script>
+</body>
+</html>

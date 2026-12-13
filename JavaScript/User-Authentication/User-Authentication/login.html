@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to your Student Portal account.">
+    <title>Sign In | Student Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="brand-panel">
+            <a class="brand" href="register.html"><span class="brand-mark">SP</span> Student Portal</a>
+            <div class="brand-copy">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h1>Your next step<br>starts here.</h1>
+                <p>Sign in to continue to your personalized student space.</p>
+                <div class="quote-card">
+                    <span class="quote-mark">“</span>
+                    <p>Small progress each day adds up to big results.</p>
+                    <span class="quote-caption">YOUR LEARNING JOURNEY</span>
+                </div>
+            </div>
+            <p class="panel-footer">A JavaScript DOM & Browser Storage practical project</p>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-wrap">
+                <div class="mobile-brand"><span class="brand-mark">SP</span> Student Portal</div>
+                <span class="eyebrow accent">YOUR ACCOUNT</span>
+                <h2>Welcome back</h2>
+                <p class="form-intro">Enter your username and password to sign in.</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+                    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                    <button class="btn btn-primary" id="loginButton" type="submit">Sign in <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="switch-link">New to Student Portal? <a href="register.html">Create an account</a></p>
+                <p class="security-note">This frontend demo is not production authentication.</p>
+            </div>
+        </section>
+    </main>
+    <script src="js/login.js"></script>
+</body>
+</html>

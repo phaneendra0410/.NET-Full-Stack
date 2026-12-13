@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your account in the Student Portal.">
+    <title>Create Account | Student Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="brand-panel">
+            <a class="brand" href="register.html"><span class="brand-mark">SP</span> Student Portal</a>
+            <div class="brand-copy">
+                <span class="eyebrow">ONE PLACE FOR YOUR JOURNEY</span>
+                <h1>Learn, grow<br>and move forward.</h1>
+                <p>Create your account to access your personal student dashboard.</p>
+                <div class="feature-list">
+                    <div class="feature"><span class="feature-icon">✓</span><span>Simple and secure sign-in flow</span></div>
+                    <div class="feature"><span class="feature-icon">✓</span><span>Your details in one place</span></div>
+                    <div class="feature"><span class="feature-icon">✓</span><span>Personalized student dashboard</span></div>
+                </div>
+            </div>
+            <p class="panel-footer">A JavaScript DOM & Browser Storage practical project</p>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-wrap">
+                <div class="mobile-brand"><span class="brand-mark">SP</span> Student Portal</div>
+                <span class="eyebrow accent">GET STARTED</span>
+                <h2>Create your account</h2>
+                <p class="form-intro">Enter your details below to get started.</p>
+
+                <form id="registerForm" novalidate>
+                    <div class="field">
+                        <label for="fullName">Full name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="e.g. Phaneendra Annavarapu" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Choose a username" autocomplete="username" required>
+                        <small class="field-hint">3–20 characters: letters, numbers and underscores.</small>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password" required>
+                        </div>
+                        <div class="field">
+                            <label for="confirmPassword">Confirm password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat password" autocomplete="new-password" required>
+                        </div>
+                    </div>
+
+                    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                    <button class="btn btn-primary" type="submit">Create account <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="switch-link">Already have an account? <a href="login.html">Sign in</a></p>
+                <p class="security-note">Demo application for learning only. Do not use a real password.</p>
+
+                <p class="event-demo" onmouseover="this.classList.add('event-active')" onmouseout="this.classList.remove('event-active')">
+                    Move your pointer over this note to demonstrate inline mouse events.
+                </p>
+            </div>
+        </section>
+    </main>
+    <script src="js/register.js"></script>
+</body>
+</html>
