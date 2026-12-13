@@ -1,0 +1,1079 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Phaneendra | Student Portfolio</title>
+
+<style>
+
+/* ========== UNIVERSAL SELECTOR ========== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #2563eb;
+    --secondary: #0f172a;
+    --accent: #38bdf8;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #64748b;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--secondary);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+section {
+    padding: 90px 0;
+    scroll-margin-top: 70px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: var(--primary);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 45px;
+}
+
+/* ========== NAVIGATION ========== */
+
+header {
+    background: var(--secondary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ========== BUTTONS ========== */
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    border: 2px solid var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+    margin: 6px 6px 6px 0;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    background: transparent;
+    color: var(--primary);
+    box-shadow: 0 8px 20px rgba(37,99,235,0.2);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ========== ABOUT SECTION ========== */
+
+#about {
+    background: linear-gradient(120deg,#dbeafe,#eff6ff,#e0f2fe);
+    overflow: hidden;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.about-text {
+    flex: 1;
+    animation: slideLeft 1s ease;
+}
+
+.about-text h4 {
+    color: var(--primary);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.about-text h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.about-text h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.about-image {
+    flex: 1;
+    text-align: center;
+    animation: floatImage 4s ease-in-out infinite;
+}
+
+.about-image img {
+    width: 320px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 7px solid white;
+    box-shadow: 0 15px 40px rgba(37,99,235,0.25);
+    transition: 0.5s;
+}
+
+.about-image img:hover {
+    transform: scale(1.06) rotate(3deg);
+}
+
+.about-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.info-item {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.info-item strong {
+    color: var(--primary);
+}
+
+/* ========== EDUCATION SECTION ========== */
+
+#education {
+    background: white;
+}
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.education-card {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 15px;
+    border-bottom: 5px solid var(--primary);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.4s;
+    animation: slideUp 1s ease;
+}
+
+.education-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(37,99,235,0.15);
+}
+
+.education-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.education-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.education-card p {
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.education-buttons {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* ========== SKILLS SECTION ========== */
+
+#skills {
+    background: #eff6ff;
+}
+
+.skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+}
+
+.skill {
+    margin-bottom: 25px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.skill-bar {
+    height: 13px;
+    background: #dbeafe;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#2563eb,#38bdf8);
+    animation: growBar 2s ease forwards;
+}
+
+.skill:nth-child(1) .skill-progress {
+    --skill-width: 90%;
+}
+
+.skill:nth-child(2) .skill-progress {
+    --skill-width: 80%;
+}
+
+.skill:nth-child(3) .skill-progress {
+    --skill-width: 75%;
+}
+
+.skill:nth-child(4) .skill-progress {
+    --skill-width: 70%;
+}
+
+.knowledge-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.knowledge-box h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-tags span {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.skill-tags span:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.08);
+}
+
+.skills-buttons {
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* ========== PROJECT SECTION ========== */
+
+#projects {
+    background: white;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    background: #eff6ff;
+}
+
+.project-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+/* ========== CERTIFICATES SECTION ========== */
+
+#certificates {
+    background: #eff6ff;
+}
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.certificate-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.4s;
+}
+
+.certificate-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 12px 30px rgba(37,99,235,0.15);
+}
+
+.certificate-icon {
+    font-size: 40px;
+}
+
+.certificate-card h3 {
+    color: var(--primary);
+    margin: 15px 0;
+}
+
+.certificate-card p {
+    color: var(--text);
+}
+
+/* ========== CONTACT SECTION ========== */
+
+#contact {
+    background: linear-gradient(120deg,#dbeafe,#eff6ff);
+}
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.contact-box label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 600;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+}
+
+.contact-box textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.contact-buttons {
+    margin-top: 20px;
+}
+
+/* ========== FOOTER ========== */
+
+footer {
+    background: var(--secondary);
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ========== ANIMATIONS ========== */
+
+@keyframes floatImage {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes growBar {
+    to {
+        width: var(--skill-width);
+    }
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+@media(max-width:850px) {
+
+    .about-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .education-grid,
+    .project-grid,
+    .certificate-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .skills-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-text h1 {
+        font-size: 36px;
+    }
+}
+
+@media(max-width:600px) {
+
+    nav {
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .education-grid,
+    .project-grid,
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        width: 250px;
+        height: 280px;
+    }
+
+    .about-text h1 {
+        font-size: 30px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .contact-box {
+        padding: 22px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="container">
+
+    <div class="logo">StudentProfile<span>.</span></div>
+
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+</header>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+<div class="container about-content">
+
+    <div class="about-text">
+
+        <h4>WELCOME TO MY PORTFOLIO</h4>
+
+        <h1>Hello, I'm Phaneendra</h1>
+
+        <h2>AI & Data Science Student</h2>
+
+        <p>
+            I am a B.Tech student specializing in Artificial Intelligence
+            and Data Science. I am passionate about technology,
+            programming, data analysis and web development.
+
+            I enjoy learning new technologies and developing
+            innovative solutions to real-world problems.
+        </p>
+
+        <div class="about-info">
+
+            <div class="info-item">
+                <strong>Degree:</strong> B.Tech
+            </div>
+
+            <div class="info-item">
+                <strong>Branch:</strong> AI & DS
+            </div>
+
+            <div class="info-item">
+                <strong>Year:</strong> 2023-2027
+            </div>
+
+        </div>
+
+        <a href="resume.pdf" download class="btn">
+            Download Resume ↓
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+            Contact Me →
+        </a>
+
+    </div>
+
+    <div class="about-image">
+
+        <img src="c:\Users\phane\OneDrive\Desktop - Copy\Documents\Professional South Asian Headshot.png" alt="Phaneendra Student Profile">
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- EDUCATION SECTION -->
+
+<section id="education">
+
+<div class="container">
+
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <p class="section-subtitle">
+        My academic journey and educational achievements
+    </p>
+
+    <div class="education-grid">
+
+        <div class="education-card">
+
+            <div class="education-icon">🎓</div>
+
+            <h3>SSC - 10th Standard</h3>
+
+            <p><strong>School:</strong> Your School Name</p>
+            <p><strong>Year:</strong> 2021</p>
+            <p><strong>Percentage:</strong> 93%</p>
+
+            <p>Built my academic foundation through school education.</p>
+
+        </div>
+
+        <div class="education-card">
+
+            <div class="education-icon">📚</div>
+
+            <h3>Intermediate</h3>
+
+            <p><strong>College:</strong> Your College Name</p>
+            <p><strong>Year:</strong> 2023</p>
+            <p><strong>Percentage:</strong> 90%</p>
+
+            <p>Developed interest in mathematics and computer science.</p>
+
+        </div>
+
+        <div class="education-card">
+
+            <div class="education-icon">💻</div>
+
+            <h3>B.Tech</h3>
+
+            <p><strong>College:</strong> GCET</p>
+            <p><strong>Branch:</strong> AI & DS</p>
+            <p><strong>Year:</strong> 2023-2027</p>
+
+            <p>Learning programming, artificial intelligence and data science.</p>
+
+        </div>
+
+    </div>
+
+    <div class="education-buttons">
+
+        <a href="#skills" class="btn">Explore My Skills →</a>
+
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+
+<div class="container">
+
+    <h2 class="section-title">My Technical <span>Skills</span></h2>
+
+    <p class="section-subtitle">
+        Technologies and tools I am learning and practising
+    </p>
+
+    <div class="skills-layout">
+
+        <div>
+
+            <h3>Programming Skills</h3>
+
+            <br>
+
+            <div class="skill">
+
+                <div class="skill-info">
+                    <span>HTML</span>
+                    <span>90%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                </div>
+
+            </div>
+
+            <div class="skill">
+
+                <div class="skill-info">
+                    <span>CSS</span>
+                    <span>80%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                </div>
+
+            </div>
+
+            <div class="skill">
+
+                <div class="skill-info">
+                    <span>Java</span>
+                    <span>75%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                </div>
+
+            </div>
+
+            <div class="skill">
+
+                <div class="skill-info">
+                    <span>Python</span>
+                    <span>70%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="knowledge-box">
+
+            <h3>Technical Knowledge</h3>
+
+            <p>
+                I am continuously improving my technical knowledge
+                through practical learning and projects.
+            </p>
+
+            <br>
+
+            <div class="skill-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Java</span>
+                <span>Python</span>
+                <span>MySQL</span>
+                <span>Machine Learning</span>
+                <span>Data Science</span>
+                <span>Git & GitHub</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="skills-buttons">
+
+        <a href="#projects" class="btn">Explore My Projects →</a>
+
+        <a href="#certificates" class="btn btn-outline">View Certificates</a>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+
+<div class="container">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <p class="section-subtitle">
+        Practical applications and innovative ideas
+    </p>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+
+            <h3>🎓 Student Dropout Prediction</h3>
+
+            <p>
+                An AI-based system to analyse student attendance
+                and academic performance to identify students
+                who may be at risk of dropping out.
+            </p>
+
+            <a href="#contact" class="btn">Know More</a>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>🤖 Generative AI Project</h3>
+
+            <p>
+                A project exploring generative AI concepts
+                and intelligent solutions using modern AI tools.
+            </p>
+
+            <a href="#contact" class="btn">Know More</a>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>💻 Student Management System</h3>
+
+            <p>
+                A student information management application
+                designed to organise student details and academic records.
+            </p>
+
+            <a href="#contact" class="btn">Know More</a>
+
+        </div>
+
+    </div>
+
+    <div class="education-buttons">
+
+        <a href="#skills" class="btn">My Skills</a>
+
+        <a href="#contact" class="btn btn-outline">Discuss a Project</a>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- CERTIFICATES SECTION -->
+
+<section id="certificates">
+
+<div class="container">
+
+    <h2 class="section-title">My <span>Certificates</span></h2>
+
+    <p class="section-subtitle">
+        Professional learning and certification achievements
+    </p>
+
+    <div class="certificate-grid">
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">🏆</div>
+
+            <h3>Generative AI</h3>
+
+            <p>Learning generative AI concepts and applications.</p>
+
+            <a href="#contact" class="btn">View Certificate</a>
+
+        </div>
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">🤖</div>
+
+            <h3>Artificial Intelligence</h3>
+
+            <p>Understanding AI and Machine Learning technologies.</p>
+
+            <a href="#contact" class="btn">View Certificate</a>
+
+        </div>
+
+        <div class="certificate-card">
+
+            <div class="certificate-icon">💻</div>
+
+            <h3>Web Development</h3>
+
+            <p>Learning frontend technologies and website development.</p>
+
+            <a href="#contact" class="btn">View Certificate</a>
+
+        </div>
+
+    </div>
+
+    <div class="education-buttons">
+
+        <a href="#about" class="btn">Back to About</a>
+
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+<div class="container">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <p class="section-subtitle">
+        Let's connect and discuss opportunities
+    </p>
+
+    <form class="contact-box">
+
+        <label for="name">Full Name</label>
+
+        <input type="text" id="name"
+        placeholder="Enter your full name" required>
+
+        <label for="email">Email Address</label>
+
+        <input type="email" id="email"
+        placeholder="Enter your email address" required>
+
+        <label for="subject">Subject</label>
+
+        <input type="text" id="subject"
+        placeholder="Enter message subject" required>
+
+        <label for="message">Your Message</label>
+
+        <textarea id="message"
+        placeholder="Write your message here..." required></textarea>
+
+        <div class="contact-buttons">
+
+            <button type="submit" class="btn">
+                Send Message →
+            </button>
+
+            <button type="reset" class="btn btn-outline">
+                Clear Form
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>Phaneendra's Portfolio</h3>
+
+    <p>Artificial Intelligence & Data Science Student</p>
+
+    <p>© 2026 Phaneendra. All Rights Reserved.</p>
+
+    <p>
+        Designed with HTML5 and CSS3
+    </p>
+
+    <a href="#about">Back to Top ↑</a>
+
+</footer>
+
+</body>
+</html>
