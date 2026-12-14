@@ -1,0 +1,10 @@
+h1 {
+ background-color: aqua;
+ color: rgb(96, 218, 40);
+ border-radius: 250%;
+}
+footer {
+  background-color: aquamarine;
+  text-align: center;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
