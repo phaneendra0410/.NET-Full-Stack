@@ -1,0 +1,35 @@
+
+<div class="student-container">
+
+  @for (student of students; track student.RollNo) {
+
+    <div class="student-card">
+
+      <img
+        [src]="student.Image"
+        [alt]="student.Name"
+      />
+
+      <h2>{{ student.Name }}</h2>
+
+      <p>
+        <strong>Roll Number:</strong>
+        {{ student.RollNo }}
+      </p>
+
+      <p>
+        <strong>Department:</strong>
+        {{ student.Department }}
+      </p>
+
+      <button (click)="viewDetails(student)">
+        View Details
+      </button>
+
+    </div>
+
+  }
+
+</div>
+
+
