@@ -1,0 +1,31 @@
+
+.container {
+  min-height: 75vh;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.form-select {
+  padding: 11px;
+  border-radius: 8px;
+}
+
+.form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.alert {
+  border-radius: 10px;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}

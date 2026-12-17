@@ -1,0 +1,19 @@
+.cine-navbar {
+  background: #172554;
+  padding: 15px 0;
+}
+
+.navbar-brand {
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: #dbeafe !important;
+  margin-left: 15px;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+}

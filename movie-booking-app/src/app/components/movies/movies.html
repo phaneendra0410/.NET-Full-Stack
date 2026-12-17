@@ -1,0 +1,164 @@
+
+<div class="container py-5" id="movies">
+
+  <!-- Heading -->
+  <div class="text-center mb-5">
+
+    <h1 class="fw-bold text-primary">
+      Explore Movies
+    </h1>
+
+    <p class="text-muted">
+      Book your favourite movies and enjoy your show!
+    </p>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="card shadow-sm p-4 mb-4">
+
+    <h5 class="fw-bold mb-3">Filter Movies</h5>
+
+    <div class="row g-3">
+
+      <!-- Language -->
+      <div class="col-md-4">
+
+        <label class="form-label fw-semibold">
+          Select Language
+        </label>
+
+        <select class="form-select"
+                [(ngModel)]="selectedLanguage">
+
+          <option *ngFor="let lang of languages"
+                  [value]="lang">
+            {{ lang }}
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Status -->
+      <div class="col-md-4">
+
+        <label class="form-label fw-semibold">
+          Movie Status
+        </label>
+
+        <select class="form-select"
+                [(ngModel)]="selectedStatus">
+
+          <option value="All">All Movies</option>
+          <option value="Now Showing">Now Showing</option>
+          <option value="Coming Soon">Coming Soon</option>
+          <option value="Housefull">Housefull</option>
+
+        </select>
+
+      </div>
+
+      <!-- Timing -->
+      <div class="col-md-4">
+
+        <label class="form-label fw-semibold">
+          Show Timing
+        </label>
+
+        <select class="form-select"
+                [(ngModel)]="selectedTiming">
+
+          <option *ngFor="let time of showTimings"
+                  [value]="time">
+            {{ time }}
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="mt-3">
+
+      <button class="btn btn-outline-secondary btn-sm"
+              (click)="resetFilters()">
+        Reset Filters
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Selected Timing -->
+  <div class="alert alert-info">
+    <strong>Selected Show:</strong> {{ selectedTiming }}
+  </div>
+
+  <!-- Booking Message -->
+  <div *ngIf="bookingMessage"
+       class="alert alert-success alert-dismissible fade show">
+
+    {{ bookingMessage }}
+
+    <button type="button"
+            class="btn-close"
+            (click)="bookingMessage = ''">
+    </button>
+
+  </div>
+
+  <!-- Movie Count -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h4 class="fw-bold">Available Movies</h4>
+
+    <span class="badge bg-primary">
+      {{ filteredMovies.length }} Movies Found
+    </span>
+
+  </div>
+
+  <!-- Movie Cards -->
+  <div class="row g-4"
+       *ngIf="filteredMovies.length > 0; else noMovies">
+
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3"
+         *ngFor="let movie of filteredMovies">
+
+      <app-movie-card
+        [movie]="movie"
+        (bookMovie)="bookTicket($event)">
+      </app-movie-card>
+
+    </div>
+
+  </div>
+
+  <!-- Empty Result -->
+  <ng-template #noMovies>
+
+    <div class="alert alert-warning text-center p-5">
+
+      <h4>No Movies Found!</h4>
+
+      <p>Try selecting a different language or status.</p>
+
+    </div>
+
+  </ng-template>
+
+  <!-- JSON Debugging -->
+  <div class="card shadow-sm p-3 mt-5"
+       *ngIf="selectedMovie">
+
+    <h5 class="text-primary">
+      Selected Movie Information
+    </h5>
+
+    <pre>{{ selectedMovie | json }}</pre>
+
+  </div>
+
+</div>

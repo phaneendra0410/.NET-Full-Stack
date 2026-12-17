@@ -1,0 +1,44 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f6fa;
+  color: #212529;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 576px) {
+
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .movie-poster {
+    height: 280px;
+  }
+
+}

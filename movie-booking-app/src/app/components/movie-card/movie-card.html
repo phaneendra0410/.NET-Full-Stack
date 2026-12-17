@@ -1,0 +1,204 @@
+
+<div class="card movie-card shadow-sm"
+     appMovieHighlight
+     [appTrendingMovie]="movie.rating">
+
+  <!-- Poster -->
+  <div class="poster-container">
+
+    <img [src]="movie.poster"
+         [alt]="movie.name"
+         class="movie-poster">
+
+    <span *ngIf="movie.discount > 0"
+          class="badge bg-danger discount-badge">
+
+      {{ movie.discount / 100 | percent }} OFF
+
+    </span>
+
+  </div>
+
+  <div class="card-body">
+
+    <!-- Name -->
+    <h5 class="card-title fw-bold">
+      {{ movie.name | uppercase }}
+    </h5>
+
+    <!-- Status -->
+    <div class="mb-2">
+
+      <span class="badge"
+            [ngClass]="{
+              'bg-success': movie.status === 'Now Showing',
+              'bg-warning text-dark': movie.status === 'Coming Soon',
+              'bg-danger': movie.status === 'Housefull'
+            }">
+
+        {{ movie.status }}
+
+      </span>
+
+    </div>
+
+    <!-- Language and Genre -->
+    <p class="text-muted small">
+      {{ movie.language | lowercase }} |
+      {{ movie.genre | titlecase }}
+    </p>
+
+    <!-- Description -->
+    <p class="description">
+      {{ movie.description | slice:0:100 }}...
+    </p>
+
+    <!-- Date -->
+    <p class="small mb-1">
+      <strong>Release:</strong>
+      {{ movie.releaseDate | date:'dd-MM-yyyy' }}
+    </p>
+
+    <!-- Duration -->
+    <p class="small mb-1">
+      <strong>Duration:</strong>
+      {{ movie.duration | movieDuration }}
+    </p>
+
+    <!-- Rating -->
+    <p class="small mb-2">
+
+      <strong>Rating:</strong>
+
+      <span [ngStyle]="{
+        'color':
+          movie.rating >= 8 ? 'green' :
+          movie.rating >= 5 ? 'orange' : 'red',
+        'font-weight': 'bold'
+      }">
+
+        ★ {{ movie.rating | number:'1.1-1' }}
+
+      </span>
+
+    </p>
+
+    <!-- Price -->
+    <div class="mb-2">
+
+      <p class="small mb-1">
+
+        <strong>Original Price:</strong>
+
+        {{ movie.ticketPrice | currency:'INR':'symbol':'1.0-2' }}
+
+      </p>
+
+      <p class="small mb-1">
+
+        <strong>Discount:</strong>
+
+        {{ movie.discount / 100 | percent }}
+
+      </p>
+
+      <p [ngStyle]="{
+        'color': movie.discount > 0 ? 'green' : '#212529',
+        'font-weight': 'bold'
+      }">
+
+        Final Price:
+
+        {{ movie.ticketPrice | discount:movie.discount
+           | currency:'INR':'symbol':'1.0-2' }}
+
+      </p>
+
+    </div>
+
+    <!-- Available Seats -->
+    <div class="mb-3">
+
+      <div class="d-flex justify-content-between small">
+
+        <strong>Available Seats</strong>
+
+        <span>
+          {{ movie.availableSeats }}/{{ movie.totalSeats }}
+        </span>
+
+      </div>
+
+      <div class="progress" style="height: 8px;">
+
+        <div class="progress-bar bg-success"
+             [style.width.%]="movie.totalSeats > 0
+                ? movie.availableSeats / movie.totalSeats * 100
+                : 0">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Status Messages -->
+    <div [ngSwitch]="movie.status">
+
+      <p *ngSwitchCase="'Now Showing'"
+         class="text-success fw-semibold small">
+        Book Your Tickets
+      </p>
+
+      <p *ngSwitchCase="'Coming Soon'"
+         class="text-warning fw-semibold small">
+        Releasing Soon
+      </p>
+
+      <p *ngSwitchCase="'Housefull'"
+         class="text-danger fw-semibold small">
+        Tickets Unavailable
+      </p>
+
+    </div>
+
+    <!-- Book Button -->
+    <button *ngIf="movie.status === 'Now Showing'
+                   && movie.availableSeats > 0"
+            class="btn btn-primary w-100"
+            (click)="bookTicket()">
+
+      Book Now
+
+    </button>
+
+    <!-- Sold Out -->
+    <button *ngIf="movie.availableSeats === 0"
+            class="btn btn-danger w-100"
+            disabled>
+
+      Sold Out
+
+    </button>
+
+    <!-- Upcoming -->
+    <button *ngIf="movie.status === 'Coming Soon'"
+            class="btn btn-secondary w-100"
+            disabled>
+
+      Advance Booking Not Started
+
+    </button>
+
+    <!-- Housefull with remaining seats -->
+    <button *ngIf="movie.status === 'Housefull'
+                   && movie.availableSeats > 0"
+            class="btn btn-danger w-100"
+            disabled>
+
+      Tickets Unavailable
+
+    </button>
+
+  </div>
+
+</div>
