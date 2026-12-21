@@ -1,0 +1,134 @@
+<section class="container py-5">
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-warning"></div>
+      <p class="text-secondary mt-3">Loading show details...</p>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!loading && show) {
+
+    <div class="row g-5">
+
+      <!-- Show Poster -->
+      <div class="col-md-4">
+
+        <img
+          [src]="show.image?.original || 'https://placehold.co/400x600?text=No+Image'"
+          [alt]="show.name"
+          class="img-fluid rounded-4 details-poster"
+        >
+
+      </div>
+
+      <!-- Show Information -->
+      <div class="col-md-8">
+
+        <span class="badge bg-warning text-dark mb-3">
+          {{ show.status | showStatus }}
+        </span>
+
+        <h1 class="text-white display-5 fw-bold">
+          {{ show.name }}
+        </h1>
+
+        <div class="my-3">
+
+          <span class="text-warning fs-5">
+            <i class="bi bi-star-fill"></i>
+            {{ show.rating?.average ?? 'Not Rated' }}
+          </span>
+
+          <span class="text-secondary ms-3">
+            {{ show.language || 'Unknown Language' }}
+          </span>
+
+        </div>
+
+        <h5 class="text-warning mt-4">About the Series</h5>
+
+        <div class="text-secondary description-text"
+             [innerHTML]="show.summary || 'Description not available.'">
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="row g-3">
+
+          <div class="col-sm-6">
+            <p class="detail-label">Genres</p>
+            <p class="text-white">
+              {{ show.genres | genreFormat }}
+            </p>
+          </div>
+
+          <div class="col-sm-6">
+            <p class="detail-label">Runtime</p>
+            <p class="text-white">
+              {{ show.runtime | runtimeFormat }}
+            </p>
+          </div>
+
+          <div class="col-sm-6">
+            <p class="detail-label">Rating Category</p>
+            <p class="text-white">
+              {{ show.rating?.average | ratingStatus }}
+            </p>
+          </div>
+
+          <div class="col-sm-6">
+            <p class="detail-label">Premiered</p>
+            <p class="text-white">
+              {{ show.premiered ? (show.premiered | date:'dd MMMM yyyy') : 'Not Available' }}
+            </p>
+          </div>
+
+          <div class="col-sm-6">
+            <p class="detail-label">Status</p>
+            <p class="text-white">
+              {{ show.status | showStatus }}
+            </p>
+          </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+
+          <a
+            [routerLink]="['/shows', show.id, 'episodes']"
+            class="btn btn-warning fw-bold">
+            <i class="bi bi-collection-play me-2"></i>
+            View Episodes
+          </a>
+
+          @if (show.officialSite) {
+            <a
+              [href]="show.officialSite"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-light">
+              <i class="bi bi-globe me-2"></i>
+              Official Website
+            </a>
+          }
+
+          <a routerLink="/shows" class="btn btn-outline-secondary">
+            Back to Shows
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>
