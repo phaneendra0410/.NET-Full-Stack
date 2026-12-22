@@ -1,0 +1,7 @@
+ .form-card { border-radius:20px; overflow:hidden; }
+.form-card-header { background:linear-gradient(135deg,#faf8ff,#fff); }
+.text-violet { color:#7c3aed; }
+.btn-violet { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+.btn-violet:hover:not(:disabled) { background:#6d28d9; border-color:#6d28d9; color:#fff; }
+.form-label { font-size:.9rem; font-weight:650; }
+.form-control:focus,.form-select:focus { border-color:#a78bfa; box-shadow:0 0 0 .2rem #8b5cf626; }

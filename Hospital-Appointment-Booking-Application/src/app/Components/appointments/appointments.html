@@ -1,0 +1,11 @@
+<section class="container py-4 py-lg-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div><span class="eyebrow">PATIENT SERVICES</span><h1 class="fw-bold mb-1">Appointments</h1><p class="text-secondary mb-0">Book and manage your hospital visits in one place.</p></div>
+    <div class="d-flex gap-2"><button type="button" class="btn btn-outline-violet" (click)="focusPatientName()"><i class="bi bi-cursor-text me-1"></i>Focus patient name</button><button type="button" class="btn btn-outline-secondary" (click)="clearChildForm()"><i class="bi bi-eraser me-1"></i>Clear form</button></div>
+  </div>
+  <app-appointment-summary [appointments]="appointments" />
+  <div class="row g-4 mt-1 align-items-start">
+    <div class="col-xl-5"><app-appointments-form (appointmentBooked)="addAppointment($event)" /></div>
+    <div class="col-xl-7"><app-appointments-list [appointments]="appointments" (appointmentCancelled)="cancelAppointment($event)" /></div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<section class="hero-section">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow"><i class="bi bi-plus-circle-fill me-2"></i>Care that puts you first</span>
+        <h1 class="display-4 fw-bold mt-3">Your health deserves <span class="text-violet">expert care.</span></h1>
+        <p class="lead text-secondary mt-3">{{ information }}</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-violet btn-lg" routerLink="/appointments">Book Appointment <i class="bi bi-arrow-right ms-2"></i></a>
+          <a class="btn btn-outline-dark btn-lg" href="#departments">Explore Departments</a>
+        </div>
+        <div class="d-flex gap-4 mt-4 small text-secondary">
+          <span><i class="bi bi-shield-check text-violet me-1"></i>Patient-first care</span>
+          <span><i class="bi bi-clock text-violet me-1"></i>24/7 emergency</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-image-wrap">
+          <img class="img-fluid hero-image" [src]="hospitalImage" [alt]="hospitalName + ' building'" />
+          <div class="image-note"><i class="bi bi-heart-pulse-fill me-2"></i>Here for your wellbeing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container py-5" id="departments">
+  <div class="text-center mb-4"><span class="eyebrow">OUR SPECIALITIES</span><h2 class="fw-bold mt-2">Care across every stage of life</h2><p class="text-secondary">Choose a department and book a consultation with our team.</p></div>
+  <div class="row g-3">
+    @for (department of departments; track department.name) {
+      <div class="col-sm-6 col-lg-3"><div class="card department-card h-100 border-0 shadow-sm"><div class="card-body p-4"><div class="department-icon"><i class="bi {{ department.icon }}"></i></div><h5 class="fw-bold mt-3">{{ department.name }}</h5><p class="text-secondary small mb-0">{{ department.detail }}</p></div></div></div>
+    }
+  </div>
+</section>

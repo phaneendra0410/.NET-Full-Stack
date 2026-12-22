@@ -1,0 +1,7 @@
+ .summary-card { display:flex; align-items:center; gap:16px; padding:20px; border-radius:17px; background:#fff; border:1px solid #eeeaf5; }
+.summary-card p { color:#777184; font-size:.82rem; margin:0 0 3px; }
+.summary-card h3 { margin:0; font-weight:800; }
+.summary-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; font-size:1.25rem; }
+.total .summary-icon { background:#ede9fe; color:#7c3aed; }
+.confirmed .summary-icon { background:#dcfce7; color:#15803d; }
+.cancelled .summary-icon { background:#fee2e2; color:#dc2626; }

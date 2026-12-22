@@ -1,0 +1,4 @@
+ .list-panel { background:#fff; border:1px solid #eeeaf5; border-radius:20px; padding:24px; }
+.eyebrow { color:#7c3aed; font-size:.75rem; font-weight:800; letter-spacing:.12em; }
+.empty-state { border:1px dashed #d8d0e8; border-radius:16px; background:#fbfaff; }
+.empty-icon { color:#8b5cf6; font-size:2rem; }

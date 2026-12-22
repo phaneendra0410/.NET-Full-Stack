@@ -1,0 +1,18 @@
+<nav class="navbar navbar-expand-lg navbar-dark hospital-navbar shadow-sm">
+  <div class="container py-2">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/home">
+      <span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>
+      <span class="fw-bold">{{ hospitalName }}</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hospitalNav" aria-controls="hospitalNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="hospitalNav">
+      <div class="navbar-nav ms-auto gap-lg-2">
+        <a class="nav-link" routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a class="nav-link" routerLink="/appointments" routerLinkActive="active">Appointments</a>
+      </div>
+      <a class="btn btn-violet ms-lg-3 mt-2 mt-lg-0" routerLink="/appointments">Book a Visit</a>
+    </div>
+  </div>
+</nav>

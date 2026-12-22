@@ -1,0 +1,9 @@
+<section class="list-panel">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><span class="eyebrow">YOUR SCHEDULE</span><h4 class="fw-bold mb-0">Appointment list</h4></div><span class="badge rounded-pill text-bg-light">{{ filteredAppointments.length }} shown</span></div>
+  <div class="row g-2 mb-3"><div class="col-md-7"><div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input class="form-control" type="search" name="searchText" [(ngModel)]="searchText" placeholder="Search patient name..." aria-label="Search patient name" /></div></div><div class="col-md-5"><select class="form-select" name="selectedDepartment" [(ngModel)]="selectedDepartment" aria-label="Filter by department"><option value="All">All departments</option>@for (department of departments.slice(1); track department) { <option [value]="department">{{ department }}</option> }</select></div></div>
+  @if (filteredAppointments.length > 0) {
+    <div class="d-grid gap-3">@for (appointment of filteredAppointments; track appointment.id) { <app-appointment-card [appointment]="appointment" (cancelAppointment)="forwardCancellation($event)" /> }</div>
+  } @else {
+    <div class="empty-state text-center p-5"><div class="empty-icon"><i class="bi bi-calendar2-x"></i></div><h5 class="fw-bold mt-3">No Appointments Found</h5><p class="text-secondary small mb-0">Try another search or book a new appointment.</p></div>
+  }
+</section>
