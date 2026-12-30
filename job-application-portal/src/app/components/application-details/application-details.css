@@ -1,0 +1,14 @@
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.card-header {
+  padding: 15px;
+  font-weight: 600;
+}
+
+.card-body p {
+  margin-bottom: 14px;
+}

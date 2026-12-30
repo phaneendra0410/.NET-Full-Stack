@@ -1,0 +1,13 @@
+.hero {
+  background: linear-gradient(135deg, #e8f0ff, #f4f6ff);
+  padding: 80px 25px !important;
+}
+
+.hero h1 {
+  color: #172c54;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}

@@ -1,0 +1,158 @@
+<div class="container">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+      <h2 class="fw-bold">Submitted Applications</h2>
+      <p class="text-muted">Manage applicant information.</p>
+    </div>
+
+    <a routerLink="/apply" class="btn btn-primary">
+      + New Application
+    </a>
+
+  </div>
+
+  <!-- SEARCH AND FILTER -->
+
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search applicant name..."
+        [(ngModel)]="searchText">
+
+    </div>
+
+    <div class="col-md-6">
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedRole">
+
+        <option value="">All Job Roles</option>
+
+        <option *ngFor="let role of jobRoles" [value]="role">
+          {{ role }}
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <!-- APPLICATION CARDS -->
+
+  <div class="row g-4" *ngIf="filteredApplications.length > 0">
+
+    <div class="col-lg-6"
+      *ngFor="let app of filteredApplications">
+
+      <div class="card shadow-sm h-100">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between">
+
+            <h5 class="fw-bold">
+              {{ app.personalInformation.fullName }}
+            </h5>
+
+            <span class="badge bg-primary">
+              {{ app.professionalInformation.experienceType }}
+            </span>
+
+          </div>
+
+          <p class="text-muted mb-2">
+            {{ app.personalInformation.email }}
+          </p>
+
+          <hr>
+
+          <p>
+            <strong>Qualification:</strong>
+            {{ app.educationalInformation.qualification }}
+          </p>
+
+          <p>
+            <strong>Job Role:</strong>
+            {{ app.professionalInformation.jobRole }}
+          </p>
+
+          <p>
+            <strong>Experience:</strong>
+
+            <ng-container
+              *ngIf="app.professionalInformation.experienceType === 'Experienced'; else fresher">
+              {{ app.professionalInformation.yearsOfExperience }} Years
+            </ng-container>
+
+            <ng-template #fresher>
+              Fresher
+            </ng-template>
+          </p>
+
+          <p>
+            <strong>Technical Skills:</strong>
+          </p>
+
+          <span
+            class="badge bg-secondary me-2 mb-2"
+            *ngFor="let skill of app.skills">
+            {{ skill.skillName }}
+          </span>
+
+          <p class="mt-2">
+            <strong>Expected Salary:</strong>
+            {{ app.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }}
+          </p>
+
+          <hr>
+
+          <div class="d-flex gap-2">
+
+            <a
+              [routerLink]="['/applications', app.id]"
+              class="btn btn-outline-primary">
+              View Details
+            </a>
+
+            <button
+              class="btn btn-outline-danger"
+              (click)="deleteApplication(app.id)">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- EMPTY STATE -->
+
+  <div
+    class="alert alert-info text-center p-5"
+    *ngIf="filteredApplications.length === 0">
+
+    <h4>No Applications Found</h4>
+
+    <p>
+      No applications match your search or filter.
+    </p>
+
+    <a routerLink="/apply" class="btn btn-primary">
+      Apply Now
+    </a>
+
+  </div>
+
+</div>
